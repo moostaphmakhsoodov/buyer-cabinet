@@ -195,3 +195,16 @@ export function stepState(stage: ProcessingStage, current: ProcessingStage): Ste
   if (a === b) return current === 'completed' ? 'done' : 'current'
   return 'upcoming'
 }
+
+/** Даты начала этапов, известные к текущему моменту: будущие этапы ещё не наступили. */
+export function stageDatesUpTo(
+  history: Partial<Record<ProcessingStage, string>>,
+  current: ProcessingStage,
+): Partial<Record<ProcessingStage, string>> {
+  const result: Partial<Record<ProcessingStage, string>> = {}
+  for (const s of PROCESSING_STAGES) {
+    if (history[s.id]) result[s.id] = history[s.id]
+    if (s.id === current) break
+  }
+  return result
+}

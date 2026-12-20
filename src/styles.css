@@ -103,7 +103,7 @@ a { color: var(--accent); }
 }
 .tracker__step.is-done:not(:last-child)::after { background: var(--success); }
 .tracker__dot {
-  position: relative; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
   background: #eef0f3; color: var(--muted); font-size: 13px; font-weight: 700;
 }
 .is-done .tracker__dot { background: var(--success); color: #fff; }
@@ -112,6 +112,8 @@ a { color: var(--accent); }
 .tracker__name { font-size: 14px; font-weight: 600; color: var(--text-2); }
 .is-current .tracker__name { color: var(--text); }
 .is-upcoming .tracker__name { color: var(--muted); font-weight: 500; }
+.tracker__date { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.is-current .tracker__date { color: var(--accent); font-weight: 600; }
 .tracker__desc { font-size: 13px; color: var(--text-2); }
 
 /* Позиции */

@@ -72,3 +72,18 @@ describe('написать менеджеру', () => {
     expect(phoneHref('+7 000 000-00-00')).toBe('tel:+70000000000')
   })
 })
+
+describe('история этапов', () => {
+  it('даты идут по порядку этапов и показываются только до текущего', async () => {
+    const history = (await import('../data/history.json')).default.stageStartedAt as Record<string, string>
+    const { PROCESSING_STAGES, stageDatesUpTo } = await import('./statuses')
+    const times = PROCESSING_STAGES.map((s) => new Date(history[s.id]).getTime())
+    expect([...times].sort((a, b) => a - b)).toEqual(times)
+    expect(Object.keys(stageDatesUpTo(history, 'offer_ready'))).toEqual(['received', 'matching', 'offer_ready'])
+  })
+
+  it('формат даты по Москве', async () => {
+    const { formatStageDate } = await import('./dates')
+    expect(clean(formatStageDate('2026-12-14T10:14:00+03:00'))).toBe('14 дек., 10:14')
+  })
+})

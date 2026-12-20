@@ -1,10 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
 import orderData from './data/order.json'
 import managerData from './data/manager.json'
+import historyData from './data/history.json'
 import type { Order } from './types'
 import { managerMailto, type Manager } from './lib/contact'
 import { calcTotals, validateOrder } from './lib/order'
-import { PAYMENT_LABELS, PROCESSING_STAGES, findScenario, itemsForScenario } from './lib/statuses'
+import {
+  PAYMENT_LABELS,
+  PROCESSING_STAGES,
+  findScenario,
+  itemsForScenario,
+  stageDatesUpTo,
+  type ProcessingStage,
+} from './lib/statuses'
 import { DemoSwitcher } from './components/DemoSwitcher'
 import { StatusTracker } from './components/StatusTracker'
 import { ItemsList } from './components/ItemsList'
@@ -15,6 +23,7 @@ import { Icon } from './components/Icon'
 
 const order = orderData as Order
 const manager = managerData as Manager
+const stageHistory = historyData.stageStartedAt as Partial<Record<ProcessingStage, string>>
 
 if (import.meta.env.DEV) {
   const problems = validateOrder(order)
@@ -84,7 +93,7 @@ export default function App() {
 
         <div className="layout">
           <div className="layout__main">
-            <StatusTracker stage={scenario.stage} />
+            <StatusTracker stage={scenario.stage} startedAt={stageDatesUpTo(stageHistory, scenario.stage)} />
             <ItemsList items={items} pricedCount={totals.pricedCount} pricesFinal={scenario.invoiceAvailable} />
           </div>
           <aside className="layout__side">
