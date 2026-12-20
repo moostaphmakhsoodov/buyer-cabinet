@@ -47,9 +47,9 @@ export function SummaryCard({ totals, payment, invoice, invoiceAvailable }: Prop
             Итог может вырасти: ещё {totals.pendingCount} {pendingWord} {totals.pendingCount === 1 ? 'ждёт' : 'ждут'} подбора
             и в сумму не {totals.pendingCount === 1 ? 'входит' : 'входят'}.
             {invoiceAvailable &&
-              (totals.pendingCount === 1
-                ? ' Её стоимость выставим отдельным счётом — ждать её для оплаты не нужно.'
-                : ' Их стоимость выставим отдельным счётом — ждать их для оплаты не нужно.')}
+              (payment === 'paid'
+                ? ' Её стоимость выставим отдельным счётом после подбора.'
+                : ' Её стоимость выставим отдельным счётом — ждать её для оплаты не нужно.')}
           </span>
         </p>
       )}
