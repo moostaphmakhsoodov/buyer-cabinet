@@ -1,0 +1,9 @@
+{
+  "name": "Анна Смирнова",
+  "role": "Менеджер по заявке",
+  "email": "manager@example.com",
+  "phone": "+7 000 000-00-00",
+  "workingHours": "Пн–Пт, 9:00–18:00 по Москве",
+  "responseTime": "Отвечаем в течение 2 часов в рабочее время",
+  "isFictional": true
+}

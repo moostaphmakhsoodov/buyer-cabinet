@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import orderData from './data/order.json'
+import managerData from './data/manager.json'
 import type { Order } from './types'
+import { managerMailto, type Manager } from './lib/contact'
 import { calcTotals, validateOrder } from './lib/order'
 import { PAYMENT_LABELS, PROCESSING_STAGES, findScenario, itemsForScenario } from './lib/statuses'
 import { DemoSwitcher } from './components/DemoSwitcher'
@@ -8,9 +10,11 @@ import { StatusTracker } from './components/StatusTracker'
 import { ItemsList } from './components/ItemsList'
 import { SummaryCard } from './components/SummaryCard'
 import { PayerCard } from './components/PayerCard'
+import { ManagerCard } from './components/ManagerCard'
 import { Icon } from './components/Icon'
 
 const order = orderData as Order
+const manager = managerData as Manager
 
 if (import.meta.env.DEV) {
   const problems = validateOrder(order)
@@ -66,10 +70,14 @@ export default function App() {
             <span className="action__icon">
               <Icon name={scenario.action.required ? 'alert' : 'info'} size={22} />
             </span>
-            <div>
+            <div className="action__body">
               <p className="action__kicker">{scenario.action.required ? 'Нужно ваше действие' : 'Что дальше'}</p>
               <p className="action__title">{scenario.action.title}</p>
               <p className="action__text">{scenario.action.text}</p>
+              <a className="action__link" href={managerMailto(manager, order.number, stage.title)}>
+                <Icon name="mail" size={16} />
+                Есть вопрос? Написать менеджеру
+              </a>
             </div>
           </div>
         </section>
@@ -86,6 +94,7 @@ export default function App() {
               invoice={order.invoice}
               invoiceAvailable={scenario.invoiceAvailable}
             />
+            <ManagerCard manager={manager} orderNumber={order.number} stageTitle={stage.title} />
             <PayerCard payer={order.payer} />
           </aside>
         </div>

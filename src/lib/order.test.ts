@@ -61,3 +61,14 @@ describe('демо-состояния', () => {
     expect(stepState('completed', 'completed')).toBe('done')
   })
 })
+
+describe('написать менеджеру', () => {
+  it('письмо содержит номер заявки в теме', async () => {
+    const { managerMailto, phoneHref } = await import('./contact')
+    const manager = (await import('../data/manager.json')).default
+    const href = managerMailto(manager, '853933', 'Счёт готов')
+    expect(href.startsWith('mailto:manager@example.com?subject=')).toBe(true)
+    expect(decodeURIComponent(href)).toContain('Вопрос по заявке №853933')
+    expect(phoneHref('+7 000 000-00-00')).toBe('tel:+70000000000')
+  })
+})
